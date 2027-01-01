@@ -227,7 +227,8 @@ function closeCheckout() {
 }
 // PLACE CUSTOMER ORDER
 
-function placeOrder(event) {
+// PLACE CUSTOMER ORDER
+async function placeOrder(event) {
 
     event.preventDefault();
 
@@ -258,59 +259,72 @@ function placeOrder(event) {
         return sum + item.price * item.quantity;
     }, 0);
 
-    const orders = JSON.parse(
-        localStorage.getItem("mobiworld_orders")
-    ) || [];
-
     const newOrder = {
 
         id: "MW" + Date.now(),
-
         customer: customerName,
-
         email: customerEmail,
-
         phone: customerPhone,
-
         address: customerAddress,
-
         city: customerCity,
-
         pincode: customerPincode,
-
         product: cart.map(item =>
             `${item.name} × ${item.quantity}`
         ).join(", "),
-
         products: [...cart],
-
         amount: total,
-
         payment: "Cash on Delivery",
-
         status: "Pending",
-
         date: new Date().toLocaleString("en-IN")
 
     };
 
-    orders.push(newOrder);
+    try {
 
-    localStorage.setItem(
-        "mobiworld_orders",
-        JSON.stringify(orders)
-    );
+        const response = await fetch(
+            "https://mobiworld-api.abilakshaya-it25.workers.dev/api/orders",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(newOrder)
+            }
+        );
 
-    cart = [];
+        const result = await response.json();
 
-    updateCart();
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Order email failed");
+        }
 
-    closeCheckout();
+        const orders = JSON.parse(
+            localStorage.getItem("mobiworld_orders")
+        ) || [];
 
-    document.getElementById("checkoutForm").reset();
+        orders.push(newOrder);
 
-    showToast("Order placed successfully! Order ID: " + newOrder.id);
+        localStorage.setItem(
+            "mobiworld_orders",
+            JSON.stringify(orders)
+        );
 
+        cart = [];
+
+        updateCart();
+        closeCheckout();
+
+        document.getElementById("checkoutForm").reset();
+
+        showToast("Order placed successfully! Order ID: " + newOrder.id);
+
+    } catch (error) {
+
+        console.error("Order submission failed:", error);
+
+        showToast("Order failed! Please try again.");
+
+    }
 }
 
 
