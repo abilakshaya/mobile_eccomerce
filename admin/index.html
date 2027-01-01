@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBIWORLD | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            MOBI<span>WORLD.</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a class="active" onclick="showSection('dashboard',this)">
+            <span>▦</span> Dashboard
+        </a>
+        <a onclick="showSection('analytics',this)">
+    <span>📈</span> Analytics & Reports
+</a>
+
+<a onclick="showSection('inventory',this)">
+    <span>📊</span> Inventory Alerts
+</a>
+
+        <a onclick="showSection('products',this)">
+            <span>📱</span> Products
+        </a>
+
+        <a onclick="showSection('orders',this)">
+            <span>📦</span> Orders
+        </a>
+
+        <a onclick="showSection('customers',this)">
+            <span>👥</span> Customers
+        </a>
+
+        <p class="sidebar-label">STORE MANAGEMENT</p>
+
+        <a onclick="showSection('customize',this)">
+            <span>🎨</span> Website Customization
+        </a>
+
+        <a onclick="showSection('store',this)">
+            <span>🏪</span> Store Settings
+        </a>
+
+        <a onclick="showSection('offers',this)">
+            <span>🎁</span> Offers & Discounts
+        </a>
+
+        <a onclick="showSection('appearance',this)">
+            <span>✨</span> Appearance
+        </a>
+
+        <p class="sidebar-label">ACCOUNT</p>
+
+        <a onclick="showSection('profile',this)">
+            <span>👤</span> Admin Profile
+        </a>
+
+        <a onclick="logoutAdmin()">
+            <span>↪</span> Logout
+        </a>
+
+        <p class="sidebar-label">WEBSITE</p>
+
+        <a href="../index.html" target="_blank">
+            <span>🌐</span> Visit Website
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p>Welcome back, Administrator!</p>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="btn btn-secondary"
+                    onclick="toggleSidebar()">
+                    ☰
+                </button>
+
+                <div class="admin-avatar" id="adminAvatar">A</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <section class="admin-section active" id="dashboard">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <p>Total Revenue</p>
+                    <h2 id="totalRevenue">₹0</h2>
+                    <small>Store revenue</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <p>Total Orders</p>
+                    <h2 id="totalOrders">0</h2>
+                    <small>All orders</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📱</div>
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                    <small>Products listed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>Registered customers</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Recent Orders</h2>
+                    <button class="btn" onclick="showSection('orders')">
+                        View All
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>PRODUCT</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentOrders">
+                            <tr>
+                                <td colspan="5">No orders available yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Store Activity</h2>
+                </div>
+
+                <div id="storeActivity">
+                    <p style="color:#999">Your store activity will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS & REPORTS -->
+<section class="admin-section" id="analytics">
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>📈 Advanced Analytics</h2>
+            <button class="btn" onclick="renderAnalytics()">
+                Refresh Reports
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Completed Revenue</p>
+                <h2 id="analyticsRevenue">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Order Value</p>
+                <h2 id="analyticsAOV">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Low Stock Products</p>
+                <h2 id="analyticsLowStock">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Out of Stock</p>
+                <h2 id="analyticsOutStock">0</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Sales Overview</h2>
+        <div style="height:350px;margin-top:20px;">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Reports & Data Export</h2>
+        <p>Download your store data for bookkeeping and analysis.</p>
+
+        <div class="export-buttons">
+            <button class="btn" onclick="exportData('products')">
+                Export Products CSV
+            </button>
+
+            <button class="btn" onclick="exportData('orders')">
+                Export Orders CSV
+            </button>
+
+            <button class="btn" onclick="exportData('customers')">
+                Export Customers CSV
+            </button>
+
+            <button class="btn" onclick="exportSalesSummary()">
+                Download Sales Summary
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- INVENTORY MANAGEMENT -->
+<section class="admin-section" id="inventory">
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>📦 Inventory Management</h2>
+            <button class="btn" onclick="renderInventory()">
+                Refresh Inventory
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Total Units in Stock</p>
+                <h2 id="inventoryUnits">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Needs Restocking</p>
+                <h2 id="inventoryRestock">0</h2>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>BRAND</th>
+                        <th>STOCK</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                        <th>INVOICE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+        <!-- PRODUCTS -->
+        <section class="admin-section" id="products">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Product Management</h2>
+
+                    <button class="btn" onclick="openProductModal()">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div class="form-group" style="margin-bottom:20px">
+                    <input type="text"
+                        id="productSearch"
+                        placeholder="Search products..."
+                        oninput="renderProducts()">
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IMAGE</th>
+                                <th>PRODUCT</th>
+                                <th>BRAND</th>
+                                <th>PRICE</th>
+                                <th>STOCK</th>
+                                <th>FEATURE</th>
+                                <th>VISIBILITY</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+        <section class="admin-section" id="orders">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Order Management</h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>PRODUCT</th>
+                                <th>AMOUNT</th>
+                                <th>PAYMENT</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTable">
+                            <tr>
+                                <td colspan="7">No orders found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMERS -->
+        <section class="admin-section" id="customers">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Customer Management</h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>ORDERS</th>
+                                <th>JOINED</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTable">
+                            <tr>
+                                <td colspan="5">No customers available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEBSITE CUSTOMIZATION -->
+        <section class="admin-section" id="customize">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Website Customization</h2>
+                    <button class="btn" onclick="saveCustomization()">
+                        Save Changes
+                    </button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Website Name</label>
+                        <input type="text" id="siteName" value="MOBIWORLD">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Website Tagline</label>
+                        <input type="text" id="siteTagline"
+                            value="Experience The Future">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hero Heading</label>
+                        <input type="text" id="heroHeading"
+                            value="Beyond Smart. Beyond Limits.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hero Description</label>
+                        <textarea id="heroDescription">Discover the future of technology. Explore premium smartphones designed to redefine your everyday experience.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hero Image URL</label>
+                        <input type="url" id="heroImage">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hero Button Text</label>
+                        <input type="text" id="heroButton"
+                            value="Explore Collection">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Promotional Heading</label>
+                        <input type="text" id="promoHeading"
+                            value="Upgrade Your World Today.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Promotional Discount</label>
+                        <input type="number" id="promoDiscount" value="40">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Footer Description</label>
+                        <textarea id="footerDescription">Your destination for premium smartphones and next-generation technology.</textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2 style="margin-bottom:20px">Website Sections</h2>
+
+                <div class="toggle-row">
+                    <span>Show Hero Section</span>
+                    <input type="checkbox" class="toggle" id="showHero" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Brands Section</span>
+                    <input type="checkbox" class="toggle" id="showBrands" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Products Section</span>
+                    <input type="checkbox" class="toggle" id="showProducts" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Promotional Banner</span>
+                    <input type="checkbox" class="toggle" id="showPromo" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Features Section</span>
+                    <input type="checkbox" class="toggle" id="showFeatures" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Newsletter</span>
+                    <input type="checkbox" class="toggle" id="showNewsletter" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Show Footer</span>
+                    <input type="checkbox" class="toggle" id="showFooter" checked>
+                </div>
+
+                <button class="btn" onclick="saveCustomization()"
+                    style="margin-top:25px">
+                    Save Section Settings
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORE SETTINGS -->
+        <section class="admin-section" id="store">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Store Settings</h2>
+                    <button class="btn" onclick="saveStoreSettings()">
+                        Save Settings
+                    </button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Store Name</label>
+                        <input type="text" id="storeName" value="MOBIWORLD">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="storeEmail"
+                            placeholder="support@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="storePhone"
+                            placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select id="storeCurrency">
+                            <option value="INR">Indian Rupee (₹)</option>
+                            <option value="USD">US Dollar ($)</option>
+                            <option value="EUR">Euro (€)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Delivery Charges</label>
+                        <input type="number" id="deliveryCharge" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tax Percentage</label>
+                        <input type="number" id="taxPercentage" value="0">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Store Address</label>
+                        <textarea id="storeAddress"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OFFERS -->
+        <section class="admin-section" id="offers">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Offers & Discounts</h2>
+                    <button class="btn" onclick="saveOffers()">
+                        Save Offers
+                    </button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Offer Title</label>
+                        <input type="text" id="offerTitle"
+                            value="EXCLUSIVE DEALS">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Percentage</label>
+                        <input type="number" id="offerPercentage" value="40">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Coupon Code</label>
+                        <input type="text" id="couponCode"
+                            placeholder="WELCOME10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Coupon Discount (%)</label>
+                        <input type="number" id="couponDiscount" value="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Offer Start Date</label>
+                        <input type="date" id="offerStart">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Offer End Date</label>
+                        <input type="date" id="offerEnd">
+                    </div>
+
+                </div>
+
+                <div class="toggle-row">
+                    <span>Enable Promotional Offer</span>
+                    <input type="checkbox" class="toggle"
+                        id="offerEnabled" checked>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPEARANCE -->
+        <section class="admin-section" id="appearance">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Appearance & Theme</h2>
+                    <button class="btn" onclick="saveAppearance()">
+                        Apply Theme
+                    </button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Primary Color</label>
+                        <input type="color" id="primaryColor" value="#a855f7">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Secondary Color</label>
+                        <input type="color" id="secondaryColor" value="#ec4899">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Background Color</label>
+                        <input type="color" id="backgroundColor" value="#09090d">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Background</label>
+                        <input type="color" id="cardColor" value="#17151f">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Text Color</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Font Family</label>
+                        <select id="fontFamily">
+                            <option value="Outfit">Outfit</option>
+                            <option value="Poppins">Poppins</option>
+                            <option value="Inter">Inter</option>
+                            <option value="Roboto">Roboto</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="toggle-row">
+                    <span>Enable Animations</span>
+                    <input type="checkbox" class="toggle"
+                        id="enableAnimations" checked>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Enable Product Hover Effects</span>
+                    <input type="checkbox" class="toggle"
+                        id="enableHover" checked>
+                </div>
+
+                <button class="btn btn-secondary"
+                    onclick="resetAppearance()"
+                    style="margin-top:20px">
+                    Reset Default Theme
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN PROFILE -->
+        <section class="admin-section" id="profile">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Admin Profile</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Admin Name</label>
+                        <input type="text" id="adminName"
+                            value="Administrator">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Admin Email</label>
+                        <input type="email" id="adminEmail"
+                            placeholder="admin@mobiworld.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="adminPassword"
+                            placeholder="Enter new password">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm new password">
+                    </div>
+
+                </div>
+
+                <button class="btn" onclick="saveAdminProfile()"
+                    style="margin-top:25px">
+                    Update Profile
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="productModalTitle">Add New Product</h2>
+            <button onclick="closeProductModal()">✕</button>
+        </div>
+
+        <form id="productForm" onsubmit="saveProduct(event)">
+
+            <input type="hidden" id="editProductId">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Brand</label>
+                    <select id="productBrand" required>
+                        <option value="">Select Brand</option>
+                        <option value="apple">Apple</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="oneplus">OnePlus</option>
+                        <option value="google">Google</option>
+                        <option value="xiaomi">Xiaomi</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Original Price (₹)</label>
+                    <input type="number" id="productOldPrice" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock" min="0" value="10">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Product Image URL</label>
+                    <input type="url" id="productImage" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Badge</label>
+                    <select id="productBadge">
+                        <option value="">None</option>
+                        <option value="BESTSELLER">Bestseller</option>
+                        <option value="NEW ARRIVAL">New Arrival</option>
+                        <option value="POPULAR">Popular</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Availability</label>
+                    <select id="productAvailability">
+                        <option value="true">Available</option>
+                        <option value="false">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea id="productDescription"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn"
+                style="width:100%;margin-top:25px">
+                Save Product
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="admin-toast" id="adminToast"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
