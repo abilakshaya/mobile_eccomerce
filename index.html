@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOBIWORLD | Experience The Future</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <h1>MOBI<span>WORLD.</span></h1>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- SCROLL PROGRESS BAR -->
+<div id="scrollProgress"></div>
+
+    <!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+    <p>✦ MEGA SMARTPHONE SALE — UP TO 40% OFF</p>
+    <span>FREE DELIVERY ON SELECTED ORDERS ✦</span>
+</div>
+
+<!-- NAVBAR -->
+<header>
+        <nav class="navbar">
+
+            <a href="#" class="logo">MOBI<span>WORLD.</span></a>
+
+            <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Smartphones</a></li>
+    <li>
+        <a href="#" onclick="showTrackOrder(); return false;">
+            Track Order
+        </a>
+    </li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" onclick="toggleSearch()">⌕</button>
+
+                <button class="cart-btn" onclick="showCart()">
+                    🛒 <span id="cart-count">0</span>
+                </button>
+                <button class="wishlist-nav-btn" onclick="showWishlist()">
+    ♥ <span id="wishlist-count">0</span>
+</button>
+
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-box" id="searchBox">
+        <input type="text" id="searchInput"
+        placeholder="Search your favourite smartphone..."
+        oninput="searchProducts()">
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content reveal">
+
+            <div class="hero-tag">
+                <span></span> THE NEXT GENERATION IS HERE
+            </div>
+
+            <h1>
+                Beyond<br>
+                <span>Smart.</span><br>
+                Beyond Limits.
+            </h1>
+
+            <p>
+                Discover the future of technology.
+                Explore premium smartphones designed
+                to redefine your everyday experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="primary-btn">
+                    Explore Collection ↗
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Discover More
+                </a>
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h2>50+</h2>
+                    <p>Smartphones</p>
+                </div>
+
+                <div>
+                    <h2>10K+</h2>
+                    <p>Happy Customers</p>
+                </div>
+
+                <div>
+                    <h2>100%</h2>
+                    <p>Genuine Products</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="glow-circle"></div>
+
+            <img
+                class="hero-phone"
+                src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=900"
+                alt="Premium smartphone">
+
+            <div class="floating-card card-one">
+                <span>✦</span>
+                <div>
+                    <h4>Premium Quality</h4>
+                    <p>Experience excellence</p>
+                </div>
+            </div>
+
+            <div class="floating-card card-two">
+                <h3>UP TO 40% OFF</h3>
+                <p>Limited time offers</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BRANDS -->
+    <section class="brands">
+
+        <p>TOP BRANDS. ONE DESTINATION.</p>
+
+        <div class="brand-list">
+            <span>APPLE</span>
+            <span>SAMSUNG</span>
+            <span>ONEPLUS</span>
+            <span>GOOGLE</span>
+            <span>XIAOMI</span>
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading reveal">
+
+            <div>
+                <span class="section-tag">OUR COLLECTION</span>
+                <h2>Find Your <span>Perfect Phone.</span></h2>
+                <p>Technology that matches your lifestyle.</p>
+            </div>
+
+            <a href="#products" class="view-all">View Collection ↗</a>
+
+        </div>
+        
+        <!-- COMPARISON STATUS -->
+<div class="compare-status" id="compareStatus">
+    <span id="compareCount">0</span> / 3 phones selected for comparison
+</div>
+<button class="compare-all-btn" onclick="openComparePanel()">
+    Compare Selected Phones ↗
+</button>
+
+        <!-- FILTERS -->
+        <div class="filters reveal">
+
+            <button class="filter-btn active" onclick="filterProducts('all',this)">All Phones</button>
+
+            <button class="filter-btn" onclick="filterProducts('apple',this)">Apple</button>
+
+            <button class="filter-btn" onclick="filterProducts('samsung',this)">Samsung</button>
+
+            <button class="filter-btn" onclick="filterProducts('oneplus',this)">OnePlus</button>
+
+            <button class="filter-btn" onclick="filterProducts('google',this)">Google</button>
+
+        </div>
+
+        <!-- PRODUCT SORTING -->
+<div class="sort-container">
+    <label for="sortProducts">Sort By:</label>
+
+    <select id="sortProducts" onchange="sortProducts()">
+        <option value="default">Featured</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+    </select>
+</div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="productGrid">
+
+            <div class="product-card reveal" data-brand="apple" data-name="iphone 16 pro max">
+
+                <div class="product-image">
+                    <span class="badge">BESTSELLER</span>
+                    <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+
+                    <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600" alt="iPhone">
+
+                    <button class="compare-btn" onclick="toggleCompare(this)">
+    + Compare
+</button>
+
+                    
+                </div>
+
+                <div class="product-info">
+                    <span class="category">APPLE</span>
+                    <h3>iPhone 16 Pro Max</h3>
+                    <span class="stock-status in-stock">● In Stock</span>
+
+                    <div class="rating">★★★★★ <span>(4.9)</span></div>
+
+                    <div class="price">
+                        ₹1,34,900
+                        <del>₹1,49,900</del>
+                    </div>
+                    <button class="quick-view" onclick="addToCart('iPhone 16 Pro Max',134900)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card reveal" data-brand="samsung" data-name="samsung galaxy s25 ultra">
+
+                <div class="product-image">
+                    <span class="badge new">NEW ARRIVAL</span>
+                    <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+
+                    <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600" alt="Samsung">
+
+                    <button class="compare-btn" onclick="toggleCompare(this)">
+    + Compare
+</button>
+
+                    
+                </div>
+
+                <div class="product-info">
+                    <span class="category">SAMSUNG</span>
+                    <h3>Galaxy S25 Ultra</h3>
+                    <span class="stock-status in-stock">● In Stock</span>
+
+                    <div class="rating">★★★★★ <span>(4.8)</span></div>
+
+                    <div class="price">
+                        ₹1,29,999
+                        <del>₹1,39,999</del>
+                    </div>
+
+                    <button class="quick-view" onclick="addToCart('Samsung Galaxy S25 Ultra',129999)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card reveal" data-brand="oneplus" data-name="oneplus 13">
+
+                <div class="product-image">
+
+                    <span class="badge">POPULAR</span>
+                    <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600" alt="OnePlus">
+
+                    <button class="compare-btn" onclick="toggleCompare(this)">
+    + Compare
+</button>
+                    
+                    
+                </div>
+
+                <div class="product-info">
+                    <span class="category">ONEPLUS</span>
+                    <h3>OnePlus 13</h3>
+                    <span class="stock-status in-stock">● In Stock</span>
+
+                    <div class="rating">★★★★★ <span>(4.7)</span></div>
+
+                    <div class="price">
+                        ₹69,999
+                        <del>₹79,999</del>
+                    </div>
+                    <button class="quick-view" onclick="addToCart('OnePlus 13',69999)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card reveal" data-brand="google" data-name="google pixel 9 pro">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600" alt="Google Pixel">
+
+                    <button class="compare-btn" onclick="toggleCompare(this)">
+    + Compare
+</button>
+                    
+                    
+                </div>
+
+                <div class="product-info">
+                    <span class="category">GOOGLE</span>
+                    <h3>Google Pixel 9 Pro</h3>
+                    <span class="stock-status in-stock">● In Stock</span>
+
+                    <div class="rating">★★★★★ <span>(4.8)</span></div>
+
+                    <div class="price">
+                        ₹1,09,999
+                        <del>₹1,19,999</del>
+                    </div>
+                    <button class="quick-view" onclick="addToCart('Google Pixel 9 Pro',109999)">
+                        + Add to Cart
+                    </button>
+                </div>
+                
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- PHONE COMPARISON MODAL -->
+<div class="compare-overlay" id="compareOverlay">
+
+    <div class="compare-modal">
+
+        <div class="compare-header">
+            <h2>Compare <span>Smartphones.</span></h2>
+            <button onclick="closeCompare()">✕</button>
+        </div>
+
+        <div id="compareContent"></div>
+
+        <button class="compare-clear" onclick="clearCompare()">
+            Clear Comparison
+        </button>
+
+    </div>
+
+</div>
+
+<!-- RECENTLY VIEWED PRODUCTS -->
+<section class="recently-viewed-section" id="recentlyViewedSection">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">YOUR HISTORY</span>
+            <h2>Recently <span>Viewed.</span></h2>
+            <p>Continue exploring the smartphones you love.</p>
+        </div>
+    </div>
+
+    <div class="recently-viewed-grid" id="recentlyViewedGrid"></div>
+    <button class="clear-recent-btn" onclick="clearRecentlyViewed()">
+    Clear Viewing History
+</button>
+
+</section>
+
+    <!-- PRODUCT QUICK VIEW -->
+<div class="quickview-overlay" id="quickViewOverlay">
+    <div class="quickview-modal">
+
+        <button class="quickview-close" onclick="closeQuickView()">✕</button>
+
+        <div class="quickview-image">
+            <img id="quickViewImage" src="" alt="Smartphone">
+        </div>
+
+        <div class="quickview-content">
+            <span class="section-tag">MOBIWORLD COLLECTION</span>
+            <h2 id="quickViewName"></h2>
+            <div class="rating">★★★★★ <span>Premium Choice</span></div>
+            <h3 id="quickViewPrice"></h3>
+            <p>Discover premium performance, stunning design and next-generation smartphone technology.</p>
+
+            <button id="quickViewAdd" class="primary-btn">
+                Add to Cart ↗
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <!-- PROMO -->
+    <section class="promo reveal">
+
+        <div class="promo-content">
+
+            <span>EXCLUSIVE DEALS</span>
+
+            <h2>
+                Upgrade Your<br>
+                <span>World Today.</span>
+            </h2>
+
+            <p>
+                Get amazing deals on selected smartphones.
+                Your next favourite device is waiting.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                Shop Now ↗
+            </a>
+
+        </div>
+
+        <div class="promo-circle">
+            <h2>40%</h2>
+            <p>OFF</p>
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="about">
+
+        <div class="section-heading reveal">
+            <div>
+                <span class="section-tag">WHY MOBIWORLD?</span>
+                <h2>Shopping Made <span>Smarter.</span></h2>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Delivery</h3>
+                <p>Get your favourite smartphone delivered quickly and safely.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🛡️</div>
+                <h3>100% Genuine</h3>
+                <p>Shop confidently with authentic products and warranty support.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">💎</div>
+                <h3>Best Deals</h3>
+                <p>Discover exclusive offers and incredible prices.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🎧</div>
+                <h3>24/7 Support</h3>
+                <p>Our support team is always ready to help you.</p>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- CUSTOMER REVIEWS -->
+<section class="reviews-section">
+
+    <div class="section-heading reveal">
+        <div>
+            <span class="section-tag">CUSTOMER STORIES</span>
+            <h2>Loved by <span>Tech Lovers.</span></h2>
+            <p>Real experiences from smartphone enthusiasts.</p>
+        </div>
+    </div>
+
+    <div class="reviews-grid">
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Amazing shopping experience! My new iPhone arrived safely and the quality is excellent."</p>
+            <h3>Arjun Kumar</h3>
+            <span>Verified Customer</span>
+        </div>
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Great prices, premium experience and a smooth shopping interface. Highly recommended!"</p>
+            <h3>Priya Sharma</h3>
+            <span>Verified Customer</span>
+        </div>
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Found my favourite Samsung phone at a great deal. Definitely shopping here again."</p>
+            <h3>Rahul M</h3>
+            <span>Verified Customer</span>
+        </div>
+
+    </div>
+
+</section>
+    <!-- NEWSLETTER -->
+    <section class="newsletter reveal">
+
+        <span>STAY CONNECTED</span>
+
+        <h2>Don't Miss The <span>Next Big Thing.</span></h2>
+
+        <p>Subscribe to receive exclusive deals and new launches.</p>
+
+        <form onsubmit="subscribe(event)">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe ↗</button>
+        </form>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>MOBI<span>WORLD.</span></h2>
+
+                <p>
+                    Your destination for premium smartphones
+                    and next-generation technology.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="#home">Home</a>
+                <a href="#products">Smartphones</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div>
+                <h3>Support</h3>
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Privacy Policy</a>
+                <a href="#contact">Terms & Conditions</a>
+            </div>
+
+            <div>
+                <h3>Connect</h3>
+                <a href="mailto:support@mobiworld.com">Email Us</a>
+                <a href="#contact">Instagram</a>
+                <a href="#contact">Facebook</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MOBIWORLD. All Rights Reserved.</p>
+            <p>DESIGNED FOR THE FUTURE. ✦</p>
+        </div>
+
+    </footer>
+    <!-- WISHLIST MODAL -->
+<div class="wishlist-overlay" id="wishlistOverlay">
+
+    <div class="wishlist-modal">
+
+        <div class="wishlist-header">
+            <h2>My Wishlist ♥</h2>
+            <button onclick="closeWishlist()">✕</button>
+        </div>
+
+        <div id="wishlistItems"></div>
+
+    </div>
+
+</div>
+<!-- CHECKOUT MODAL -->
+
+<div class="checkout-overlay" id="checkoutOverlay">
+
+    <div class="checkout-modal">
+
+        <div class="checkout-header">
+            <h2>Complete Your <span>Order.</span></h2>
+            <button onclick="closeCheckout()">✕</button>
+        </div>
+
+        <form id="checkoutForm" onsubmit="placeOrder(event)">
+
+            <div class="checkout-fields">
+
+                <label>Full Name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="customerEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="customerPhone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <label>Delivery Address</label>
+                <textarea id="customerAddress"
+                    placeholder="House number, street, area"
+                    required></textarea>
+
+                <label>City</label>
+                <input type="text" id="customerCity"
+                    placeholder="Enter your city" required>
+
+                <label>PIN Code</label>
+                <input type="text" id="customerPincode"
+                    placeholder="6-digit PIN code"
+                    pattern="[0-9]{6}" maxlength="6" required>
+
+            </div>
+
+            <div class="payment-method">
+
+                <h3>Payment Method</h3>
+
+                <label>
+                    <input type="radio" name="paymentMethod"
+                        value="Cash on Delivery" checked>
+                    Cash on Delivery
+                </label>
+
+            </div>
+
+            <div class="checkout-summary">
+                <h3>Order Total: <span id="checkoutTotal">₹0</span></h3>
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                Place Order ↗
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+    <!-- CART MODAL -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-modal">
+
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button onclick="closeCart()">✕</button>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">₹0</span></h3>
+                <button onclick="checkout()">Proceed to Checkout ↗</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TRACK ORDER MODAL -->
+
+<div class="track-overlay" id="trackOverlay">
+
+    <div class="track-modal">
+
+        <div class="track-header">
+            <h2>Track Your <span>Order.</span></h2>
+            <button onclick="closeTrackOrder()">✕</button>
+        </div>
+
+        <p>Enter your order ID to check the latest delivery status.</p>
+
+        <form onsubmit="trackOrder(event)">
+
+            <input
+                type="text"
+                id="trackOrderId"
+                placeholder="Enter your Order ID (e.g. MW123456)"
+                required
+            >
+
+            <button type="submit">
+                Track Order ↗
+            </button>
+
+        </form>
+
+        <div id="trackResult"></div>
+
+    </div>
+
+</div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- CUSTOMER SUPPORT BUTTON -->
+<a href="mailto:support@mobiworld.com" class="support-float" aria-label="Contact support">
+    <span>✉</span>
+    <small>Need Help?</small>
+</a>
+
+    <!-- BACK TO TOP BUTTON -->
+<button id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    ↑
+</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
