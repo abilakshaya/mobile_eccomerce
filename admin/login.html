@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBIWORLD | Admin Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #09090d;
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #17151f;
+            padding: 40px;
+            border-radius: 18px;
+            border: 1px solid #302b3d;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .logo span {
+            color: #a855f7;
+        }
+
+        h2 {
+            margin: 25px 0 8px;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #393344;
+            border-radius: 8px;
+            background: #09090d;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: #a855f7;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #a855f7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #ff7777;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">MOBI<span>WORLD.</span></div>
+
+        <h2>Admin Login</h2>
+
+        <p class="subtitle">
+            Sign in to access your store dashboard.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Admin email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Sign In
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const SUPABASE_URL =
+            "https://ovgrhwypnhdfbdydqexj.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_14WBeMkuiicRWZq18dvxXA_mLGFdVoi";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+                const button = document.getElementById("loginButton");
+                const message = document.getElementById("message");
+
+                button.disabled = true;
+                button.textContent = "Signing in...";
+                message.textContent = "";
+
+                try {
+
+                    const { data, error } =
+                        await supabaseClient.auth.signInWithPassword({
+                            email,
+                            password
+                        });
+
+                    if (error) throw error;
+
+                    window.location.href = "index.html";
+
+                } catch (error) {
+
+                    message.textContent = error.message;
+
+                    button.disabled = false;
+                    button.textContent = "Sign In";
+
+                }
+
+            });
+    </script>
+
+</body>
+</html>
