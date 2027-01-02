@@ -2310,8 +2310,11 @@ footer {
     color: #ffffff !important;
 }
 
-/* CHECKOUT PAYMENT TEXT */
-.payment-method h3,
-.payment-method label {
+/* FORCE ALL CHECKOUT PAYMENT TEXT TO BLACK */
+.checkout-modal .payment-method,
+.checkout-modal .payment-method *,
+.checkout-modal .payment-method h3,
+.checkout-modal .payment-method label,
+.checkout-modal .payment-method span {
     color: #171717 !important;
 }
