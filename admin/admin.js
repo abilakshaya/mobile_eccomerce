@@ -915,14 +915,17 @@ function saveAdminProfile() {
 // LOGOUT
 // ==========================================
 
-function logoutAdmin() {
+async function logoutAdmin() {
+    if (!confirm("Are you sure you want to logout?")) return;
 
-    if (confirm("Are you sure you want to logout?")) {
+    const { error } = await window.supabaseClient.auth.signOut();
 
-        window.location.href = "../index.html";
-
+    if (error) {
+        alert("Logout failed. Please try again.");
+        return;
     }
 
+    window.location.href = "login.html";
 }
 
 
