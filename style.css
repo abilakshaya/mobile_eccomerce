@@ -2305,3 +2305,13 @@ footer {
     color: #fff;
     transform: translateY(-2px);
 }
+/* ADMIN LOGIN TEXT */
+.admin-login-btn {
+    color: #ffffff !important;
+}
+
+/* CHECKOUT PAYMENT TEXT */
+.payment-method h3,
+.payment-method label {
+    color: #171717 !important;
+}
